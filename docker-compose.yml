@@ -1,0 +1,35 @@
+services:
+  app:
+    build: .
+    container_name: iatltbad_app
+    env_file:
+      - .env
+    ports:
+      - "8000:8000"
+    volumes:
+      # Mount our local code to the correct /app/app directory for hot-reloading
+      - ./app:/app/app
+      - huggingface_cache:/root/.cache/huggingface
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    # This command correctly overrides the CMD to enable reload mode
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+
+  prod:
+    build: .
+    container_name: iatltbad_app_prod
+    env_file:
+      - .env
+    ports:
+      - "8000:8000"
+    volumes:
+      # The prod service does not need a code volume, as the code is baked into the image
+      - ./app/db:/app/app/db # We only persist the database
+      - huggingface_cache:/root/.cache/huggingface
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    # This command correctly overrides the CMD for production
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000
+
+volumes:
+  huggingface_cache:

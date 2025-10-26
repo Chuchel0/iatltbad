@@ -1,0 +1,12 @@
+fastapi
+uvicorn[standard]
+pandas
+requests
+sentence-transformers
+chromadb
+pydantic
+ollama
+python-multipart
+perplexityai
+python-dotenv
+thefuzz

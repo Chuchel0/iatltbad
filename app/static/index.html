@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I-Am-Too-Lazy-To-Build-A-Deck</title>
+    <link rel="stylesheet" href="/static/nouislider.min.css">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>I-Am-Too-Lazy-To-Build-A-Deck</h1>
+        </header>
+        
+        <section id="collection-upload">
+            <h2>1. Upload Your Collection</h2>
+            <p>Upload a CSV file of your collection (must contain "Scryfall ID" and "Quantity").</p>
+            <input type="file" id="csv-file-input" accept=".csv">
+            <button id="upload-button">Upload Collection</button>
+            <p id="upload-status" class="status"></p>
+        </section>
+
+        <section id="deck-builder">
+            <h2>2. Build a Deck</h2>
+            
+            <div class="format-selection">
+                <p>Select Format:</p>
+                <select id="format-select">
+                    <option value="modern" selected>Modern</option>
+                    <option value="standard">Standard</option>
+                    <option value="pioneer">Pioneer</option>
+                    <option value="legacy">Legacy</option>
+                    <option value="vintage">Vintage</option>
+                    <option value="pauper">Pauper</option>
+                    <option value="commander">Commander</option>
+                    <option value="oathbreaker">Oathbreaker</option>
+                    <option value="custom">Custom</option>
+                </select>
+                <div class="sideboard-option">
+                     <input type="checkbox" id="generate-sideboard"><label for="generate-sideboard">Generate Sideboard</label>
+                </div>
+            </div>
+
+            <!-- Commander Specific Input -->
+            <div id="commander-specific-container" class="hidden specific-container">
+                <p>Build around a specific Commander (optional):</p>
+                <input type="text" id="commander-name-input" placeholder="Enter Commander name...">
+            </div>
+
+            <!-- Oathbreaker Specific Input -->
+            <div id="oathbreaker-specific-container" class="hidden specific-container">
+                <p>Build around a specific Oathbreaker:</p>
+                <input type="text" id="oathbreaker-name-input" placeholder="Enter Oathbreaker name...">
+                <p>And Signature Spell (optional):</p>
+                <input type="text" id="signature-spell-input" placeholder="Enter Signature Spell name...">
+            </div>
+
+            <!-- Custom Specific Input -->
+            <div id="custom-rules-container" class="hidden specific-container">
+                 <p>Custom Format Rules:</p>
+                 <div class="custom-rule">
+                    <label>Deck Size:</label>
+                    <div id="deck-size-slider"></div>
+                    <span id="deck-size-display">60 - 100</span>
+                 </div>
+                 <div class="custom-rule">
+                    <label for="custom-max-copies">Max Copies/Card:</label>
+                    <input type="number" id="custom-max-copies" value="4">
+                 </div>
+                 <div class="custom-rule">
+                    <label for="custom-sideboard-size">Sideboard Size:</label>
+                    <input type="number" id="custom-sideboard-size" value="15">
+                 </div>
+            </div>
+
+            <div class="color-selection">
+                <p>Select Deck Colors:</p>
+                <div id="color-checkboxes" class="checkbox-group">
+                    <input type="checkbox" id="color-w" name="color" value="W"><label for="color-w">White</label>
+                    <input type="checkbox" id="color-u" name="color" value="U"><label for="color-u">Blue</label>
+                    <input type="checkbox" id="color-b" name="color" value="B"><label for="color-b">Black</label>
+                    <input type="checkbox" id="color-r" name="color" value="R"><label for="color-r">Red</label>
+                    <input type="checkbox" id="color-g" name="color" value="G"><label for="color-g">Green</label>
+                </div>
+            </div>
+
+            <div class="colorless-options">
+                <p>Colorless Options:</p>
+                 <div class="checkbox-group">
+                    <input type="checkbox" id="include-colorless" name="include_colorless" checked><label for="include-colorless">Include Colorless Cards</label>
+                </div>
+            </div>
+
+            <p>Describe your deck (optional):</p>
+            <textarea id="prompt-input" rows="3" placeholder="e.g., fast aggro, control with board wipes..."></textarea>
+            <button id="build-deck-button">Build Deck</button>
+        </section>
+
+        <section id="results">
+            <h2>3. Generated Deck</h2>
+            <div id="loading-indicator" class="hidden">Building... This may take a few minutes.</div>
+            
+            <!-- Main deck output -->
+            <pre id="deck-output"></pre>
+
+            <!-- Collapsible section for AI reasoning -->
+            <details id="reasoning-container" class="hidden">
+                <summary>Show AI Reasoning & Validation</summary>
+                <pre id="reasoning-output"></pre>
+            </details>
+        </section>
+    </div>
+
+    <script src="/static/nouislider.min.js"></script>
+    <script src="/static/script.js"></script>
+</body>
+</html>
